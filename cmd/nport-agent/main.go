@@ -21,7 +21,13 @@ import (
 func main() {
 	configPath := flag.String("config", "config.yml", "path to config file")
 	outputDir := flag.String("output-dir", "test", "directory for read-only discovery reports")
+	showVersion := flag.Bool("version", false, "print the version and exit")
 	flag.Parse()
+
+	if *showVersion {
+		printVersion()
+		return
+	}
 
 	cfg, err := config.Load(*configPath)
 	if err != nil {
